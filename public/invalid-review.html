@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>不成立覆核｜品質異常回報管理系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <!-- UI-11 不成立覆核（CR-01-06）, manager only -->
+  <main data-kind="不成立">
+    <h1 id="title">不成立覆核</h1>
+    <div id="msg" class="msg" hidden></div>
+    <section class="panel">
+      <h2 id="round-title">本輪送審</h2>
+      <dl class="detail" id="round"></dl>
+    </section>
+    <form id="review-form" class="panel" hidden>
+      <h2>品保課主管複核</h2>
+      <div class="row"><label id="note-label">依據或理由（必填，500 字內）<textarea name="review_note" maxlength="500"></textarea></label></div>
+      <div class="row" id="review-buttons"></div>
+    </form>
+    <section class="panel">
+      <h2>流轉歷程與歷次對策</h2>
+      <div id="history"></div>
+    </section>
+    <p><a id="back" href="index.html">回異常單明細</a>　<a href="index.html">回未結案清單</a></p>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/review.js"></script>
+</body>
+</html>
