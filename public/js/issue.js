@@ -150,10 +150,16 @@ function openForm(newMode) {
   } else if (mode === 'measure') {
     document.getElementById('form-title').textContent = '登錄對策（責任單位線下回覆，由品管代登）';
     const days = Array.from({ length: 14 }, (_, n) => ({ value: n + 1, label: `${n + 1} 天` }));
+    // 被退回後重新登錄：沒有草稿時，帶入上一輪被退回的對策，只改有問題的部分（第 1 輪紀錄不受影響）
+    const last = data.submissions.filter((x) => x.kind === '對策').at(-1);
+    const returned = !i.draft_temporary && !i.draft_long_term && last && last.kind === '對策' && last.decision === '退回' ? last : null;
+    const temp = returned ? returned.temporary_action : i.draft_temporary;
+    const longTerm = returned ? returned.long_term_action : i.draft_long_term;
     fields.innerHTML = `
       <div class="note">只填暫時對策可以先「儲存草稿」，狀態維持處理中；兩項對策都填好並設定預計確認期限，才能「送出確認」。</div>
-      <div class="row"><label>暫時對策（先讓產線動起來的處置，500 字內）<textarea name="temporary_action" maxlength="500">${esc(i.draft_temporary)}</textarea></label></div>
-      <div class="row"><label>長期對策（讓問題不再發生的根本改善，500 字內）<textarea name="long_term_action" maxlength="500">${esc(i.draft_long_term)}</textarea></label></div>
+      ${returned ? `<div class="note warn">第 ${returned.round_no} 輪對策已被退回，原因：${esc(returned.review_note)}。下方已帶入第 ${returned.round_no} 輪內容，請修改後再送出；送出後為第 ${returned.round_no + 1} 輪，第 ${returned.round_no} 輪紀錄保留不變。</div>` : ''}
+      <div class="row"><label>暫時對策（先讓產線動起來的處置，500 字內）<textarea name="temporary_action" maxlength="500">${esc(temp)}</textarea></label></div>
+      <div class="row"><label>長期對策（讓問題不再發生的根本改善，500 字內）<textarea name="long_term_action" maxlength="500">${esc(longTerm)}</textarea></label></div>
       <div class="row"><label>預計觀察天數<select name="review_days">${optionTags(days, 3)}</select></label>
         <span class="muted">預計確認日＝送出日加觀察天數，預設 3 天</span></div>`;
   } else {
