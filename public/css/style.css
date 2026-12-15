@@ -114,3 +114,4 @@ table.history { font-size: 14px; margin-bottom: 8px; }
 table.history td, table.history th { padding: 6px 8px; }
 .round-returned { color: #a12a1f; }
 td:first-child { white-space: nowrap; }
+.note.warn { background: #fdf0ef; border-color: #eab8b3; }
